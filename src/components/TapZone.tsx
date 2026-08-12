@@ -1,6 +1,6 @@
 "use client";
 
-import { CircularRing } from "./CircularRing";
+import { BeadStrand } from "./BeadStrand";
 
 type TapZoneProps = {
   count: number;
@@ -9,6 +9,8 @@ type TapZoneProps = {
 };
 
 export function TapZone({ count, target, onIncrement }: TapZoneProps) {
+  const isComplete = count >= target;
+
   function handleClick(e: React.MouseEvent) {
     if ((e.target as HTMLElement).closest("button, a")) return;
     onIncrement();
@@ -23,19 +25,24 @@ export function TapZone({ count, target, onIncrement }: TapZoneProps) {
 
   return (
     <div
-      className="flex-1 flex flex-col items-center justify-center w-full cursor-pointer select-none py-4"
+      className="flex flex-col items-center justify-center w-full cursor-pointer select-none pt-6 pb-2 outline-none focus-visible:[&_svg]:opacity-90"
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="button"
       aria-label={`Tap to count. ${count} of ${target}`}
     >
-      <CircularRing count={count} target={target}>
-        <span className="text-5xl font-bold tabular-nums text-foreground">
+      <BeadStrand count={count} target={target}>
+        <span
+          className="text-6xl font-light tabular-nums leading-none transition-colors duration-300"
+          style={{ color: isComplete ? "var(--gold-bright)" : "var(--foreground)" }}
+        >
           {count}
         </span>
-        <span className="text-sm text-muted-foreground mt-1">/ {target}</span>
-      </CircularRing>
+        <span className="text-sm tracking-widest text-muted-foreground mt-2 tabular-nums">
+          of {target}
+        </span>
+      </BeadStrand>
     </div>
   );
 }
