@@ -22,7 +22,7 @@ No test suite yet. Visual verification via Playwright MCP (`browser_navigate` + 
 
 **Always dark** — the app forces `.dark` on `<html>` and has no light-mode UI. Only the `.dark {}` block in `globals.css` matters for the actual palette. The `:root {}` block holds shadcn defaults that are never rendered.
 
-**SSR-safe localStorage** — `useCounter` initialises state to `0` then loads from `localStorage` in a `useEffect`. Never read `localStorage` at module scope or during render.
+**SSR-safe localStorage** — `useCounter` reads counts through `useSyncExternalStore`: the server snapshot is `0` and the client snapshot comes from an in-memory cache loaded lazily from `localStorage`. Never read `localStorage` at module scope, and don't call `setState` in an effect to sync it (lint rule `react-hooks/set-state-in-effect`).
 
 ## Architecture
 
