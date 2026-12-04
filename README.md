@@ -1,42 +1,28 @@
-# sv
+# Munajat
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A calm, distraction-free digital tasbih for after-prayer dhikr.
 
-## Creating a project
+**[Try it live →](https://munajat-eight.vercel.app)**
 
-If you're seeing this, you've probably already done this step. Congrats!
+## What it does
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- Counts the three post-prayer recitations: Subhanallah × 33, Alhamdulillah × 33, Allahu Akbar × 34
+- Tap anywhere to count, with a light vibration on supported phones
+- Shows each phrase in Arabic, with transliteration, translation and its hadith source (Sahih Bukhari 3113)
+- A bead strand fills as you go, so you can see progress at a glance
+- Saves your count in the browser. No account, no tracking.
 
-To recreate this project with the same configuration:
+Designed mobile-first and dark by default, for one-handed use right after salah.
 
-```sh
-# recreate this project
-npx sv@0.16.1 create --template minimal --types ts --add prettier eslint --install npm munajat
-```
+## Built with
 
-## Developing
+Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Vercel
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Run it locally
 
 ```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Then open http://localhost:3000.
