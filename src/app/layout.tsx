@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Amiri } from "next/font/google";
+import { SerwistProvider } from "@serwist/turbopack/react";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,7 +16,7 @@ const amiri = Amiri({
 
 export const metadata: Metadata = {
   title: "Munajat",
-  description: "Digital dhikr counter",
+  description: "A calm digital tasbih for after-prayer dhikr",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -51,7 +52,13 @@ export default function RootLayout({
           FORM: Misbaha prayer-bead strand (my top grounded pick, chosen by user over the roll's Sema).
           FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
         */}
-        {children}
+        <SerwistProvider
+          swUrl="/serwist/sw.js"
+          disable={process.env.NODE_ENV === "development"}
+          reloadOnOnline={false}
+        >
+          {children}
+        </SerwistProvider>
       </body>
     </html>
   );
