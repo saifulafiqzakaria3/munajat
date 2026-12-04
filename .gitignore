@@ -49,3 +49,7 @@ next-env.d.ts
 # playwright mcp — ephemeral snapshots and screenshots
 .playwright-mcp/
 *.png
+
+# app icons are real assets, unlike playwright screenshots
+!public/icons/*.png
+!src/app/apple-icon.png
